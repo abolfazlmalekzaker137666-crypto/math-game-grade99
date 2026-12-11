@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بازی ریاضی نهم - فصل ۴ درس ۱</title>
+<style>
+  body{font-family:tahoma;background:#f0f7ff;padding:20px}
+  .box{max-width:800px;margin:auto;background:#fff;padding:20px;border-radius:15px;box-shadow:0 0 10px #ccc}
+  button{padding:10px 15px;margin:5px;border:none;border-radius:8px;background:#1976d2;color:#fff;cursor:pointer}
+  .opt{display:block;width:100%;text-align:right}
+  #result{font-size:20px;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>🎮 بازی فصل ۴ درس اول ریاضی نهم</h1>
+  <p>به سؤال‌های مربوط به توان و ریشه پاسخ بده و امتیاز بگیر.</p>
+  <div id="q"></div>
+  <div id="opts"></div>
+  <p id="result"></p>
+  <button onclick="start()">شروع دوباره</button>
+</div>
+<script>
+const qs=[
+  {q:'2² چند می‌شود؟',a:['4','6','8','2'],c:0},
+  {q:'ریشه دوم 81 چیست؟',a:['7','8','9','10'],c:2},
+  {q:'3³ چند است؟',a:['6','9','27','81'],c:2},
+  {q:'ریشه دوم 49 چیست؟',a:['5','6','7','8'],c:2},
+  {q:'10² چند است؟',a:['10','20','100','1000'],c:2}
+];
+let i=0,s=0;
+function show(){
+  if(i>=qs.length){
+    document.getElementById('q').innerHTML='پایان بازی';
+    document.getElementById('opts').innerHTML='';
+    document.getElementById('result').innerHTML='امتیاز شما: '+s+' از '+qs.length;
+    return;
+  }
+  let x=qs[i];
+  document.getElementById('q').innerHTML='<h2>'+x.q+'</h2>';
+  let h='';
+  x.a.forEach((o,n)=>h+='<button class="opt" onclick="ans('+n+')">'+o+'</button>');
+  document.getElementById('opts').innerHTML=h;
+}
+function ans(n){
+  if(n===qs[i].c)s++;
+  i++;
+  show();
+}
+function start(){
+  i=0;s=0;
+  document.getElementById('result').innerHTML='';
+  show();
+}
+start();
+</script>
+</body>
+</html>
